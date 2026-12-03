@@ -101,6 +101,7 @@ window.I18N = {
     "model.62": "ROXSAN 6+2 (8 ที่นั่ง)",
     "model.22": "ROXSAN 2+2 (4 ที่นั่ง)",
     "model.42": "ROXSAN 4+2 (6 ที่นั่ง)",
+    "model.4s": "ROXSAN 4 ที่นั่ง",
     "pdf.btn": "ดาวน์โหลด PDF",
     "sticky.cta": "ขอใบเสนอราคา",
     "noscript": "กรุณาเปิดใช้งาน JavaScript เพื่อดูเนื้อหาทั้งหมด"
@@ -206,6 +207,7 @@ window.I18N = {
     "model.62": "ROXSAN 6+2 (8 seats)",
     "model.22": "ROXSAN 2+2 (4 seats)",
     "model.42": "ROXSAN 4+2 (6 seats)",
+    "model.4s": "ROXSAN 4-seat",
     "pdf.btn": "Download PDF",
     "sticky.cta": "Request a quote",
     "noscript": "Please enable JavaScript to view the full content."
