@@ -278,6 +278,7 @@ body.lock { overflow: hidden; }
   .hero, .facts, .section.navy, .quote-grid, #colors { break-inside: avoid; }
   .hero-media img { max-height: 100mm; width: auto; max-width: 100%; margin-inline: auto; display: block; }
   .screen-img { max-height: 95mm; width: auto; max-width: 100%; }
+  .color-preview img { max-height: 95mm; width: auto; max-width: 100%; margin-inline: auto; display: block; }
   h2, h3, .eyebrow { break-after: avoid; }
   .contact-values { color: inherit; font-size: 1.15rem; font-weight: 600; }
 }
