@@ -237,6 +237,36 @@
     if (img) img.alt = t("color.preview") + ": " + colorLabel(c);
   }
 
+  // Keep the current photo on screen until the next one has fully loaded, so a slow connection
+  // never shows a broken image or its alt text. Only the latest choice is applied.
+  var pendingSrc = null;
+  function swapColorImage(img, url) {
+    if (img.getAttribute("src") === url) return;
+    pendingSrc = url;
+    var box = img.parentNode;
+    box.classList.add("loading");
+    var next = new Image();
+    next.onload = function () {
+      if (pendingSrc !== url) return;
+      img.src = url;
+      box.classList.remove("loading");
+    };
+    next.onerror = function () { if (pendingSrc === url) box.classList.remove("loading"); };
+    next.src = url;
+  }
+
+  // Fetch all colour photos once the colour section is close to the screen, so picks feel instant.
+  var preloaded = [];
+  function preloadColorImages() {
+    var img = document.getElementById("colorImg");
+    if (!img || preloaded.length) return;
+    COLORS.forEach(function (c) {
+      var p = new Image();
+      p.src = img.getAttribute("data-img-base") + c.id + ".jpg";
+      preloaded.push(p);
+    });
+  }
+
   function selectColor(id) {
     if (COLOR_IDS.indexOf(id) === -1) return;
     colorId = id;
@@ -246,7 +276,7 @@
       b.tabIndex = on ? 0 : -1; // roving tabindex for the radio group
     });
     var img = document.getElementById("colorImg");
-    if (img) img.src = img.getAttribute("data-img-base") + id + ".jpg";
+    if (img) swapColorImage(img, img.getAttribute("data-img-base") + id + ".jpg");
     updateColorName();
     var sel = document.getElementById("formColor");
     if (sel) sel.value = id;
@@ -259,6 +289,15 @@
     document.getElementById("formColor").addEventListener("change", function (e) { selectColor(e.target.value); });
     var group = document.getElementById("swatches");
     if (!group) return;
+    var section = document.getElementById("colors");
+    if ("IntersectionObserver" in window && section) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { preloadColorImages(); io.disconnect(); }
+      }, { rootMargin: "400px 0px" });
+      io.observe(section);
+    } else {
+      preloadColorImages();
+    }
     // One listener for the whole group: swatches are rebuilt when the language changes.
     group.addEventListener("click", function (e) {
       var b = e.target.closest(".swatch");
