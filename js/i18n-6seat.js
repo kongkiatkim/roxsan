@@ -40,10 +40,30 @@ window.I18N_OVERRIDE = {
     "form.msg": "Interested in ROXSAN 6-seat",
     "why.4.t": "Golf-bag rack as standard",
     "why.4.d": "A rear golf-bag rack comes as standard, and golf accessories are available: a cooler, ball washer, 2 sand bottles and a 4-bag holder set."
+  },
+  "zh": {
+    "meta.title": "ROXSAN 6座 | 度假村与高尔夫球场电动高尔夫球车",
+    "meta.desc": "ROXSAN by RMA 6座电动高尔夫球车：6个朝前座椅，标配高尔夫球包架，10.9英寸中控屏，四轮液压盘式制动，电池质保5年（VELOX电池）。欢迎度假村、酒店和高尔夫球场咨询报价。",
+    "hero.eyebrow": "6座电动高尔夫球车",
+    "hero.title": "6个朝前座椅，标配球包架",
+    "hero.sub": "ROXSAN 6座配有6个朝前座椅和后部高尔夫球包架（标配），以及10.9英寸中控屏和音响系统，适用于度假村、酒店和高尔夫球场。",
+    "hero.imgalt": "白色ROXSAN 6座电动高尔夫球车侧视图",
+    "facts.seats.v": "6",
+    "facts.seats.l": "共6个朝前座椅",
+    "gallery.1.alt": "白色ROXSAN 6座侧视图，可见三排座椅",
+    "gallery.2.alt": "ROXSAN 6座后视图，可见高尔夫球包架",
+    "gallery.note": "图片仅供展示，图中车辆的轮毂和轮胎可能与标准配置不同，具体配置以报价单为准。",
+    "why.title": "为什么选择ROXSAN 6座",
+    "why.1.d": "6个朝前座椅，配备10.9英寸液晶屏，支持无线CarPlay、蓝牙，另有防水喇叭和手机无线充电。",
+    "specs.title": "ROXSAN 6座规格参数",
+    "acc.sub": "6座车型支持的选配件，价格请咨询销售。",
+    "form.msg": "咨询ROXSAN 6座",
+    "why.4.t": "标配高尔夫球包架",
+    "why.4.d": "后部标配高尔夫球包架，并提供高尔夫选配件：冷藏箱、洗球机、2个沙瓶和4球包架套件。"
   }
 };
 (function () {
-  ["th", "en"].forEach(function (l) {
+  ["th", "en", "zh"].forEach(function (l) {
     Object.keys(window.I18N_OVERRIDE[l]).forEach(function (k) { window.I18N[l][k] = window.I18N_OVERRIDE[l][k]; });
   });
 })();

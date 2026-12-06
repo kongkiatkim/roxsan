@@ -44,10 +44,32 @@ window.I18N_OVERRIDE = {
     "specs.title": "ROXSAN 4+2 specifications",
     "acc.sub": "Items supported on the 4+2. Ask sales for prices.",
     "form.msg": "Interested in ROXSAN 4+2"
+  },
+  "zh": {
+    "meta.title": "ROXSAN 4+2 | 度假村6座电动高尔夫球车",
+    "meta.desc": "ROXSAN by RMA 4+2座电动高尔夫球车：单车共6座，2合1后折叠座椅，10.9英寸中控屏，四轮液压盘式制动，电池质保5年（VELOX电池）。欢迎度假村和酒店咨询报价。",
+    "hero.eyebrow": "4+2座电动高尔夫球车",
+    "hero.title": "6个座位，配2合1后折叠座椅",
+    "hero.sub": "ROXSAN 4+2专为度假村和酒店打造：4个朝前座椅，另有2个后折叠座椅，配备10.9英寸中控屏和音响系统，给宾客留下好印象。",
+    "hero.imgalt": "蓝色ROXSAN 4+2电动高尔夫球车正前视图，可见4个朝前座椅和后折叠座椅",
+    "facts.seats.v": "4+2",
+    "facts.seats.l": "共6个座位",
+    "gallery.1.alt": "蓝色ROXSAN 4+2正前视图，可见4个朝前座椅和后折叠座椅",
+    "gallery.2.alt": "工厂内的黑色ROXSAN 4+2，前视图",
+    "gallery.3.alt": "黑色ROXSAN 4+2侧视图，可见4个座椅和后折叠座椅",
+    "gallery.4.alt": "前部中控台特写：方向盘、杯架和中控屏",
+    "gallery.note": "图片仅供展示，图中车辆的颜色和装饰（如座椅颜色、轮毂和轮胎）可能与标准配置不同，具体配置以报价单为准。",
+    "why.title": "度假村为什么选择ROXSAN 4+2",
+    "why.1.d": "共6个座位，配备10.9英寸液晶屏，支持无线CarPlay、蓝牙，另有防水喇叭和手机无线充电。",
+    "why.4.t": "2合1后折叠座椅",
+    "why.4.d": "后排2个可折叠座椅，并支持选配带扶手的高尔夫球包架，另可加装氛围LED灯和Soundbar音响。",
+    "specs.title": "ROXSAN 4+2规格参数",
+    "acc.sub": "4+2车型支持的选配件，价格请咨询销售。",
+    "form.msg": "咨询ROXSAN 4+2"
   }
 };
 (function () {
-  ["th", "en"].forEach(function (l) {
+  ["th", "en", "zh"].forEach(function (l) {
     Object.keys(window.I18N_OVERRIDE[l]).forEach(function (k) { window.I18N[l][k] = window.I18N_OVERRIDE[l][k]; });
   });
 })();

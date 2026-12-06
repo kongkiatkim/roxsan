@@ -11,11 +11,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B2A5B'/%3E%3Cpath d='M9 22V10h8a4 4 0 010 8h-8m6 0l6 4' fill='none' stroke='%236EC1F5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261203">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261206">
 </head>
 <body>
-  <noscript><p class="noscript">กรุณาเปิดใช้งาน JavaScript / Please enable JavaScript.</p></noscript>
+  <noscript><p class="noscript">กรุณาเปิดใช้งาน JavaScript / Please enable JavaScript. / 请启用JavaScript。</p></noscript>
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -33,7 +33,11 @@
         <a href="#warranty" data-i18n="nav.warranty"></a>
       </nav>
       <div class="header-actions">
-        <button class="lang-btn" id="langBtn" type="button" data-i18n="lang.short" data-i18n-aria-label="lang.label"></button>
+        <div class="lang-switch" role="group" data-i18n-aria-label="lang.group">
+          <button type="button" data-lang="th" lang="th">ไทย</button>
+          <button type="button" data-lang="en" lang="en">EN</button>
+          <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+        </div>
         <a class="btn btn-primary btn-sm" href="#quote" data-i18n="nav.quote"></a>
       </div>
     </div>
@@ -49,7 +53,7 @@
           <div class="hero-cta">
             <a class="btn btn-primary" href="#quote" data-i18n="hero.cta1"></a>
             <a class="btn btn-ghost" href="#specs" data-i18n="hero.cta2"></a>
-            <a class="btn btn-ghost pdf-btn" href="#" download data-pdf-th="pdf/ROXSAN-2plus2-catalog-th.pdf" data-pdf-en="pdf/ROXSAN-2plus2-catalog-en.pdf" data-i18n="pdf.btn"></a>
+            <a class="btn btn-ghost pdf-btn" href="#" download data-pdf-th="pdf/ROXSAN-2plus2-catalog-th.pdf" data-pdf-en="pdf/ROXSAN-2plus2-catalog-en.pdf" data-pdf-zh="pdf/ROXSAN-2plus2-catalog-zh.pdf" data-i18n="pdf.btn"></a>
           </div>
         </div>
         <div class="hero-media">
@@ -201,7 +205,7 @@
       <p data-i18n="footer.seller"></p>
       <p data-i18n="footer.brand"></p>
       <p><a id="siteLink" href="#" target="_blank" rel="noopener"></a></p>
-      <p><a class="pdf-btn" href="#" download data-pdf-th="pdf/ROXSAN-2plus2-catalog-th.pdf" data-pdf-en="pdf/ROXSAN-2plus2-catalog-en.pdf" data-i18n="pdf.btn"></a></p>
+      <p><a class="pdf-btn" href="#" download data-pdf-th="pdf/ROXSAN-2plus2-catalog-th.pdf" data-pdf-en="pdf/ROXSAN-2plus2-catalog-en.pdf" data-pdf-zh="pdf/ROXSAN-2plus2-catalog-zh.pdf" data-i18n="pdf.btn"></a></p>
       <p><span data-i18n="footer.models"></span> <a href="index.html" data-i18n="model.62"></a> · <a href="4plus2.html" data-i18n="model.42"></a> · <a href="6seat.html" data-i18n="model.6s"></a> · <a href="4seat.html" data-i18n="model.4s"></a> · <a href="2seat.html" data-i18n="model.2s"></a></p>
     </div>
   </footer>
@@ -215,12 +219,13 @@
     <button type="button" class="lb-btn lb-next" id="lbNext" data-i18n-aria-label="lb.next">&#8250;</button>
   </dialog>
 
-  <script src="js/config.js?v=20261203"></script>
-  <script src="js/colors.js?v=20261203"></script>
-  <script src="js/i18n.js?v=20261203"></script>
-  <script src="js/i18n-2plus2.js?v=20261203"></script>
-  <script src="js/specs.js?v=20261203"></script>
-  <script src="js/specs-2plus2.js?v=20261203"></script>
-  <script src="js/app.js?v=20261203"></script>
+  <script src="js/config.js?v=20261206"></script>
+  <script src="js/colors.js?v=20261206"></script>
+  <script src="js/i18n.js?v=20261206"></script>
+  <script src="js/i18n-2plus2.js?v=20261206"></script>
+  <script src="js/specs.js?v=20261206"></script>
+  <script src="js/specs-2plus2.js?v=20261206"></script>
+  <script src="js/zh-content.js?v=20261206"></script>
+  <script src="js/app.js?v=20261206"></script>
 </body>
 </html>

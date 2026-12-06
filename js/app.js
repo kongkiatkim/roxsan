@@ -13,16 +13,24 @@
   var lbIndex = 0;
   var lbOpener = null;
 
-  function other(l) { return l === "th" ? "en" : "th"; }
+  var LANGS = ["th", "en", "zh"];
+  var FALLBACK = { th: ["en", "zh"], en: ["th", "zh"], zh: ["en", "th"] };
+  var ZH = window.ZH_CONTENT || {};
 
-  // Translate a key; falls back to the other language, never returns a raw key.
+  // Translate a key; falls back to the other languages, never returns a raw key.
   function t(key) {
     var v = I18N[lang] && I18N[lang][key];
-    if (v == null || v === "") v = I18N[other(lang)] && I18N[other(lang)][key];
+    var fb = FALLBACK[lang];
+    for (var i = 0; (v == null || v === "") && i < fb.length; i++) v = I18N[fb[i]] && I18N[fb[i]][key];
     return v == null ? "" : v;
   }
 
-  function pick(pair) { return pair[lang === "th" ? 0 : 1]; }
+  // Spec rows, accessories and colour names are [Thai, English] pairs; Chinese is looked up by the English text.
+  function pick(pair) {
+    if (lang === "th") return pair[0];
+    if (lang === "zh") return ZH[pair[1]] || pair[1];
+    return pair[1];
+  }
 
   function storageGet() {
     try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
@@ -48,8 +56,11 @@
   }
 
   function setLang(next) {
-    lang = next === "en" ? "en" : "th";
-    document.documentElement.lang = lang;
+    lang = LANGS.indexOf(next) === -1 ? "th" : next;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    });
     storageSet(lang);
     applyI18n();
     renderSpecs();
@@ -65,7 +76,7 @@
   // Point every PDF button at the catalogue in the language currently shown.
   function renderPdfLinks() {
     document.querySelectorAll("[data-pdf-th]").forEach(function (a) {
-      a.href = a.getAttribute("data-pdf-" + lang) || a.getAttribute("data-pdf-th");
+      a.href = a.getAttribute("data-pdf-" + lang) || a.getAttribute("data-pdf-en") || a.getAttribute("data-pdf-th");
     });
   }
   window.setLang = setLang;
@@ -404,7 +415,10 @@
   }
 
   /* ---------- Init ---------- */
-  document.getElementById("langBtn").addEventListener("click", function () { setLang(other(lang)); });
+  document.querySelector(".lang-switch").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-lang]");
+    if (b) setLang(b.getAttribute("data-lang"));
+  });
   // Open every spec group when printing.
   window.addEventListener("beforeprint", function () {
     document.querySelectorAll(".spec-group").forEach(function (d) { d.open = true; });
@@ -414,10 +428,10 @@
   initColors();
   initForm();
   initStickyCta();
-  // ?lang=en|th picks the language (used for sharing and to render the PDFs); otherwise the saved choice, else Thai.
-  var asked = /[?&]lang=(th|en)\b/.exec(location.search);
+  // ?lang=th|en|zh picks the language (used for sharing and to render the PDFs); otherwise the saved choice, else Thai.
+  var asked = /[?&]lang=(th|en|zh)\b/.exec(location.search);
   var saved = storageGet();
-  setLang(asked ? asked[1] : (saved === "en" ? "en" : "th"));
+  setLang(asked ? asked[1] : (LANGS.indexOf(saved) !== -1 ? saved : "th"));
   // ?print=1 is used only to render the PDFs: load every photo now and open every spec group.
   if (/[?&]print=1\b/.test(location.search)) {
     document.documentElement.classList.add("print-mode");
