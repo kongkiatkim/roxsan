@@ -282,11 +282,62 @@ body.lock { overflow: hidden; }
   .reveal { opacity: 1; transform: none; }
   .section { padding-block: 20px; }
   .hero-inner { padding-block: 16px; }
-  .card, .fact, .w-item, .g-item, .spec-group, .color-preview, .screen-img, .acc-list li { break-inside: avoid; }
+  .card, .fact, .w-item, .g-item, .spec-group, .color-preview, .screen-img, .acc-list li, .vl-row, .vl-model, .vl-steps li, .vl-diagram, .vl-honest { break-inside: avoid; }
   .hero, .facts, .section.navy, .quote-grid, #colors { break-inside: avoid; }
   .hero-media img { max-height: 100mm; width: auto; max-width: 100%; margin-inline: auto; display: block; }
   .screen-img { max-height: 95mm; width: auto; max-width: 100%; }
   .color-preview img { max-height: 95mm; width: auto; max-width: 100%; margin-inline: auto; display: block; }
   h2, h3, .eyebrow { break-after: avoid; }
   .contact-values { color: inherit; font-size: 1.15rem; font-weight: 600; }
+  .vl-models { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .vl-model h3 { font-size: .95rem; }
+  .vl-model p { font-size: .85rem; }
 }
+
+/* Villa comfort presentation */
+.vl-three { grid-template-columns: 1fr; }
+.vl-four { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .vl-four { grid-template-columns: repeat(2, 1fr); } .vl-three .card, .vl-four .card { grid-column: auto; } }
+@media (min-width: 900px) { .vl-three { grid-template-columns: repeat(3, 1fr); } .vl-four { grid-template-columns: repeat(4, 1fr); } .vl-three .card, .vl-four .card { grid-column: auto !important; } }
+.vl-diagram { margin: 36px 0 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 16px 12px; }
+.vl-svg { width: 100%; height: auto; max-height: 320px; }
+.vl-svg .ground { fill: none; stroke: var(--muted); stroke-width: 3; }
+.vl-svg .ghost { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.vl-svg .body { fill: var(--sky); stroke: var(--navy); stroke-width: 3; }
+.vl-svg .wheel { fill: #fff; stroke: var(--navy); stroke-width: 4; }
+.vl-svg .hub { fill: var(--navy); }
+.vl-svg .strut { stroke: var(--navy); stroke-width: 6; }
+.vl-svg .spring { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linejoin: round; }
+.vl-svg .arrow { fill: none; stroke: var(--sky-dark); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.vl-svg .lab { font: 600 15px var(--font); fill: var(--navy); }
+.vl-diag-caps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-weight: 600; color: var(--navy); font-size: .92rem; text-align: center; }
+.vl-table { margin-top: 28px; display: grid; gap: 12px; }
+.vl-row.vl-head { display: none; }
+.vl-row { display: grid; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.vl-cell { display: grid; gap: 4px; align-content: start; min-width: 0; overflow-wrap: anywhere; }
+.vl-lab { font-size: .76rem; font-weight: 700; color: var(--sky-dark); }
+.vl-pain strong { color: var(--navy); font-size: 1.05rem; }
+@media (min-width: 900px) {
+  .vl-row.vl-head { display: grid; background: transparent; border: 0; padding-block: 0; font-weight: 700; color: var(--navy); }
+  .vl-row { grid-template-columns: 1fr 1.6fr 1.8fr; gap: 28px; align-items: start; }
+  .vl-lab { display: none; }
+}
+.vl-honest { margin-top: 24px; border-left: 5px solid var(--sky-dark); background: var(--bg-alt); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; }
+.vl-honest h3 { margin: 0 0 .4em; color: var(--navy); font-size: 1.05rem; }
+.vl-honest p { margin: 0; color: var(--ink); }
+.vl-models { display: grid; gap: 18px; margin-top: 28px; }
+@media (min-width: 760px) { .vl-models { grid-template-columns: repeat(3, 1fr); } }
+.vl-model { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+.vl-model h3 { margin: 6px 0 0; font-size: 1.1rem; color: var(--navy); }
+.vl-model p { margin: 0 0 6px; color: var(--muted); flex: 1; }
+.vl-model .btn { align-self: flex-start; }
+.vl-model-img { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #eef3fa; }
+.vl-model-img img { width: 100%; height: 100%; object-fit: cover; }
+.vl-model-img.cut { background: #fff; }
+.vl-model-img.cut img { object-fit: contain; }
+.vl-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+@media (min-width: 760px) { .vl-steps { grid-template-columns: repeat(2, 1fr); } }
+.vl-steps li { counter-increment: step; position: relative; padding: 18px 20px 18px 66px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--radius); }
+.vl-steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 34px; height: 34px; border-radius: 50%; background: var(--sky); color: var(--navy); font: 700 1rem var(--font); display: grid; place-items: center; }
+.vl-steps h3 { color: #fff; font-size: 1.05rem; margin: 0 0 .3em; }
+.vl-steps p { margin: 0; color: #d3def0; }

@@ -2,7 +2,7 @@
   "use strict";
 
   var I18N = window.I18N;
-  var CONTENT = window.CONTENT;
+  var CONTENT = window.CONTENT || { specs: [], accessories: [] }; // pages without a spec table (villa.html) load no content
   var SITE = window.SITE;
   var COLORS = window.COLORS;
   var COLOR_IDS = COLORS.map(function (c) { return c.id; });
@@ -70,7 +70,8 @@
     selectColor(colorId);
     renderContact();
     renderPdfLinks();
-    if (document.getElementById("lightbox").open) syncLightboxAlt();
+    var lb = document.getElementById("lightbox");
+    if (lb && lb.open) syncLightboxAlt();
   }
 
   // Point every PDF button at the catalogue in the language currently shown.
@@ -84,6 +85,7 @@
   /* ---------- Specs & accessories ---------- */
   function renderSpecs() {
     var host = document.getElementById("specList");
+    if (!host) return;
     var wasOpen = {};
     host.querySelectorAll("details").forEach(function (d, i) { wasOpen[i] = d.open; });
     var firstRender = !host.children.length;
@@ -116,6 +118,7 @@
 
   function renderAccessories() {
     var ul = document.getElementById("accList");
+    if (!ul) return;
     ul.textContent = "";
     CONTENT.accessories.forEach(function (a) {
       var li = document.createElement("li");
@@ -175,6 +178,7 @@
 
   function initLightbox() {
     var dlg = document.getElementById("lightbox");
+    if (!dlg) return;
     document.querySelectorAll(".g-item").forEach(function (b) {
       b.addEventListener("click", function () { openLightbox(Number(b.getAttribute("data-index"))); });
     });
@@ -228,6 +232,7 @@
 
   function renderFormColors() {
     var sel = document.getElementById("formColor");
+    if (!sel) return;
     var keep = sel.value || colorId;
     sel.textContent = "";
     COLORS.forEach(function (c) {
@@ -297,7 +302,8 @@
   function initColors() {
     renderSwatches();
     renderFormColors();
-    document.getElementById("formColor").addEventListener("change", function (e) { selectColor(e.target.value); });
+    var formColor = document.getElementById("formColor");
+    if (formColor) formColor.addEventListener("change", function (e) { selectColor(e.target.value); });
     var group = document.getElementById("swatches");
     if (!group) return;
     var section = document.getElementById("colors");
@@ -337,15 +343,15 @@
 
   /* ---------- Contact & quote ---------- */
   function renderContact() {
-    document.getElementById("lineLink").href = "https://line.me/ti/p/~" + SITE.line;
-    document.getElementById("phoneLink").href = "tel:" + SITE.phone.replace(/[^\d+]/g, "");
-    document.getElementById("waLink").href = "https://wa.me/" + SITE.whatsapp;
-    document.getElementById("fbLink").href = "https://www.facebook.com/" + SITE.facebook;
+    function link(id, href) { var el = document.getElementById(id); if (el) el.href = href; }
+    link("lineLink", "https://line.me/ti/p/~" + SITE.line);
+    link("phoneLink", "tel:" + SITE.phone.replace(/[^\d+]/g, ""));
+    link("waLink", "https://wa.me/" + SITE.whatsapp);
+    link("fbLink", "https://www.facebook.com/" + SITE.facebook);
     var site = document.getElementById("siteLink");
-    site.href = "https://" + SITE.website;
-    site.textContent = SITE.website;
-    document.getElementById("contactValues").textContent =
-      "LINE " + SITE.line + "  ·  " + SITE.phone + "  ·  WhatsApp " + SITE.phone;
+    if (site) { site.href = "https://" + SITE.website; site.textContent = SITE.website; }
+    var values = document.getElementById("contactValues");
+    if (values) values.textContent = "LINE " + SITE.line + "  ·  " + SITE.phone + "  ·  WhatsApp " + SITE.phone;
   }
 
   function buildMessage(form) {
@@ -391,6 +397,7 @@
 
   function initForm() {
     var form = document.getElementById("quoteForm");
+    if (!form) return;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var ch = e.submitter && e.submitter.getAttribute("data-channel");
@@ -431,7 +438,9 @@
   // ?lang=th|en|zh picks the language (used for sharing and to render the PDFs); otherwise the saved choice, else Thai.
   var asked = /[?&]lang=(th|en|zh)\b/.exec(location.search);
   var saved = storageGet();
-  setLang(asked ? asked[1] : (LANGS.indexOf(saved) !== -1 ? saved : "th"));
+  var fallbackLang = document.documentElement.getAttribute("data-default-lang"); // a page may open in another language (villa.html: zh)
+  if (LANGS.indexOf(fallbackLang) === -1) fallbackLang = "th";
+  setLang(asked ? asked[1] : (LANGS.indexOf(saved) !== -1 ? saved : fallbackLang));
   // ?print=1 is used only to render the PDFs: load every photo now and open every spec group.
   if (/[?&]print=1\b/.test(location.search)) {
     document.documentElement.classList.add("print-mode");
